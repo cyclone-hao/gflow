@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  gflow-server:
+    build: ./packages/server
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://gflow:gflow@postgres:5432/gflow
+    depends_on:
+      - postgres
+
+  gflow-ui:
+    build: ./packages/ui
+    ports:
+      - "8080:8080"
+    depends_on:
+      - gflow-server
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      - POSTGRES_USER=gflow
+      - POSTGRES_PASSWORD=gflow
+      - POSTGRES_DB=gflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
