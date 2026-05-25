@@ -13,6 +13,9 @@ const Chatflows = Loadable(lazy(() => import('@/views/chatflows')))
 // agents routing
 const Agentflows = Loadable(lazy(() => import('@/views/agentflows')))
 
+// gflow agents routing
+const Agents = Loadable(lazy(() => import('@/views/agents')))
+
 // marketplaces routing
 const Marketplaces = Loadable(lazy(() => import('@/views/marketplaces')))
 
@@ -41,6 +44,9 @@ const ShowStoredChunks = Loadable(lazy(() => import('@/views/docstore/ShowStored
 const LoaderConfigPreviewChunks = Loadable(lazy(() => import('@/views/docstore/LoaderConfigPreviewChunks')))
 const VectorStoreConfigure = Loadable(lazy(() => import('@/views/docstore/VectorStoreConfigure')))
 const VectorStoreQuery = Loadable(lazy(() => import('@/views/docstore/VectorStoreQuery')))
+
+// knowledge base routing
+const KnowledgeBase = Loadable(lazy(() => import('@/views/knowledgebase')))
 
 // Evaluations routing
 const EvalEvaluation = Loadable(lazy(() => import('@/views/evaluations/index')))
@@ -93,6 +99,14 @@ const MainRoutes = {
             element: (
                 <RequireAuth permission={'agentflows:view'}>
                     <Agentflows />
+                </RequireAuth>
+            )
+        },
+        {
+            path: '/agents',
+            element: (
+                <RequireAuth permission={'agents:view'}>
+                    <Agents />
                 </RequireAuth>
             )
         },
@@ -229,6 +243,14 @@ const MainRoutes = {
             element: (
                 <RequireAuth permission={'documentStores:view'}>
                     <VectorStoreQuery />
+                </RequireAuth>
+            )
+        },
+        {
+            path: '/knowledge-bases',
+            element: (
+                <RequireAuth permission={'knowledgeBases:view'}>
+                    <KnowledgeBase />
                 </RequireAuth>
             )
         },
