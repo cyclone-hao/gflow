@@ -23,7 +23,10 @@ import {
     IconLockCheck,
     IconFileDatabase,
     IconShieldLock,
-    IconListCheck
+    IconListCheck,
+    IconBrain,
+    IconServer2,
+    IconChartLine
 } from '@tabler/icons-react'
 
 // constant
@@ -51,7 +54,10 @@ const icons = {
     IconLockCheck,
     IconFileDatabase,
     IconShieldLock,
-    IconListCheck
+    IconListCheck,
+    IconBrain,
+    IconServer2,
+    IconChartLine
 }
 
 // ==============================|| DASHBOARD MENU ITEMS ||============================== //
@@ -66,6 +72,15 @@ const dashboard = {
             title: '',
             type: 'group',
             children: [
+                {
+                    id: 'agents',
+                    title: 'Agents',
+                    type: 'item',
+                    url: '/agents',
+                    icon: icons.IconBrain,
+                    breadcrumbs: true,
+                    permission: 'agents:view'
+                },
                 {
                     id: 'chatflows',
                     title: 'Chatflows',
@@ -155,6 +170,24 @@ const dashboard = {
                     icon: icons.IconFiles,
                     breadcrumbs: true,
                     permission: 'documentStores:view'
+                },
+                {
+                    id: 'knowledge-bases',
+                    title: 'Knowledge Bases',
+                    type: 'item',
+                    url: '/knowledge-bases',
+                    icon: icons.IconDatabase,
+                    breadcrumbs: true,
+                    permission: 'knowledgeBases:view'
+                },
+                {
+                    id: 'mcp-servers',
+                    title: 'MCP Servers',
+                    type: 'item',
+                    url: '/mcp-servers',
+                    icon: icons.IconServer2,
+                    breadcrumbs: true,
+                    permission: 'mcpServers:view'
                 }
             ]
         },
@@ -266,6 +299,16 @@ const dashboard = {
                     breadcrumbs: true,
                     display: 'feat:logs',
                     permission: 'logs:view'
+                },
+                {
+                    id: 'token-logs',
+                    title: 'Token Logs',
+                    type: 'item',
+                    url: '/token-logs',
+                    icon: icons.IconChartLine,
+                    breadcrumbs: true,
+                    display: 'feat:token-logs',
+                    permission: 'tokenLogs:view'
                 },
                 // {
                 //     id: 'files',
