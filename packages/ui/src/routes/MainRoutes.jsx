@@ -64,6 +64,9 @@ const Files = Loadable(lazy(() => import('@/views/files')))
 // logs routing
 const Logs = Loadable(lazy(() => import('@/views/serverlogs')))
 
+// token logs routing
+const TokenLogs = Loadable(lazy(() => import('@/views/tokenlogs')))
+
 // executions routing
 const Executions = Loadable(lazy(() => import('@/views/agentexecutions')))
 
@@ -299,6 +302,14 @@ const MainRoutes = {
             element: (
                 <RequireAuth permission={'logs:view'} display={'feat:logs'}>
                     <Logs />
+                </RequireAuth>
+            )
+        },
+        {
+            path: '/token-logs',
+            element: (
+                <RequireAuth permission={'token-logs:view'}>
+                    <TokenLogs />
                 </RequireAuth>
             )
         },
