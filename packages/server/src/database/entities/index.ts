@@ -29,6 +29,13 @@ import { LoginMethod } from '../../enterprise/database/entities/login-method.ent
 import { LoginSession } from '../../enterprise/database/entities/login-session.entity'
 import { ScheduleRecord } from './ScheduleRecord'
 import { ScheduleTriggerLog } from './ScheduleTriggerLog'
+// GFlow entities
+import { Agent } from './Agent'
+import { KnowledgeBase } from './KnowledgeBase'
+import { Document } from './Document'
+import { DocumentChunk } from './DocumentChunk'
+import { MCPServer } from './MCPServer'
+import { TokenLog } from './TokenLog'
 
 export const entities = {
     ChatFlow,
@@ -63,5 +70,12 @@ export const entities = {
     LoginMethod,
     LoginSession,
     ScheduleRecord,
-    ScheduleTriggerLog
+    ScheduleTriggerLog,
+    // GFlow entities
+    Agent,
+    KnowledgeBase,
+    Document,
+    DocumentChunk,
+    MCPServer,
+    TokenLog
 }

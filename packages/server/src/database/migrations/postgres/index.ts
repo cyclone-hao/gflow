@@ -59,6 +59,9 @@ import { AddPersonalWorkspace1734074497540 } from '../../../enterprise/database/
 import { RefactorEnterpriseDatabase1737076223692 } from '../../../enterprise/database/migrations/postgres/1737076223692-RefactorEnterpriseDatabase'
 import { ExecutionLinkWorkspaceId1746862866554 } from '../../../enterprise/database/migrations/postgres/1746862866554-ExecutionLinkWorkspaceId'
 
+// GFlow migrations
+import { GflowExtension1780000000001 } from './1780000000001-GflowExtension'
+
 export const postgresMigrations = [
     Init1693891895163,
     ModifyChatFlow1693995626941,
@@ -118,5 +121,7 @@ export const postgresMigrations = [
     AddWebhookSecretToChatFlow1776240000001,
     AddCustomMcpServer1766000000000,
     AddMcpServerConfigToChatFlow1767000000000,
-    AddScheduleEntities1772000000000
+    AddScheduleEntities1772000000000,
+    // GFlow migrations
+    GflowExtension1780000000001
 ]

@@ -97,8 +97,8 @@
         }
     },
     "engines": {
-        "node": "^20",
-        "pnpm": "^10.26.0"
+        "node": ">=20",
+        "pnpm": ">=10.26.0"
     },
     "resolutions": {
         "@anthropic-ai/sdk": "^0.73.0",

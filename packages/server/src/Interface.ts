@@ -509,3 +509,81 @@ export * from './Interface.DocumentStore'
 
 // Evaluations related
 export * from './Interface.Evaluation'
+
+// GFlow related interfaces
+export interface IAgent {
+    id: string
+    name: string
+    description?: string
+    iconSrc?: string
+    chatflowId?: string
+    config?: Record<string, any>
+    createdDate: Date
+    updatedDate: Date
+    workspaceId: string
+}
+
+export interface IKnowledgeBase {
+    id: string
+    name: string
+    description?: string
+    embeddingModel?: string
+    chunkSize?: number
+    chunkOverlap?: number
+    createdDate: Date
+    updatedDate: Date
+    workspaceId: string
+}
+
+export interface IDocument {
+    id: string
+    knowledgeBaseId: string
+    filename: string
+    content?: string
+    metadata?: string
+    createdDate: Date
+    updatedDate: Date
+    workspaceId: string
+}
+
+export interface IDocumentChunk {
+    id: string
+    documentId: string
+    chunkIndex: number
+    content: string
+    metadata?: string
+    embedding?: string
+    createdDate: Date
+    updatedDate: Date
+}
+
+export interface IMCPServer {
+    id: string
+    name: string
+    description?: string
+    iconSrc?: string
+    command: string
+    args?: string[]
+    env?: Record<string, string>
+    status: string
+    tools?: string
+    toolCount: number
+    createdDate: Date
+    updatedDate: Date
+    workspaceId: string
+}
+
+export interface ITokenLog {
+    id: string
+    agentId?: string
+    chatflowId?: string
+    provider: string
+    model: string
+    inputTokens: number
+    outputTokens: number
+    totalTokens: number
+    estimatedCost: number
+    metadata?: string
+    createdDate: Date
+    workspaceId: string
+}

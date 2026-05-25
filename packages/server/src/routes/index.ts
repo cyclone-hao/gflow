@@ -60,6 +60,10 @@ import agentflowv2GeneratorRouter from './agentflowv2-generator'
 import textToSpeechRouter from './text-to-speech'
 import mcpServerRouter from './mcp-server'
 import mcpEndpointRouter from './mcp-endpoint'
+import mcpServersRouter from './mcp-servers'
+import agentsRouter from './agents'
+import knowledgeRouter from './knowledge'
+import tokenLogsRouter from './tokenLogs'
 
 import authRouter from '../enterprise/routes/auth'
 import auditRouter from '../enterprise/routes/audit'
@@ -134,6 +138,10 @@ router.use('/text-to-speech', textToSpeechRouter)
 router.use('/custom-mcp-servers', customMcpServersRouter)
 router.use('/mcp-server', mcpServerRouter)
 router.use('/mcp', mcpEndpointRouter)
+router.use('/mcp-servers', mcpServersRouter)
+router.use('/agents', agentsRouter)
+router.use('/knowledge-bases', knowledgeRouter)
+router.use('/token-logs', tokenLogsRouter)
 
 router.use('/auth', authRouter)
 router.use('/audit', IdentityManager.checkFeatureByPlan('feat:login-activity'), auditRouter)

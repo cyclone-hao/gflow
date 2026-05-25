@@ -139,6 +139,20 @@ export class Permissions {
         const loginActivityCategory = new PermissionCategory('loginActivity')
         loginActivityCategory.addPermission(new Permission('loginActivity:view', 'View Login Activity', false, true, false))
         this.categories.push(loginActivityCategory)
+
+        const agentsCategory = new PermissionCategory('agents')
+        agentsCategory.addPermission(new Permission('agents:view', 'View', true, true, true))
+        agentsCategory.addPermission(new Permission('agents:create', 'Create', true, true, true))
+        agentsCategory.addPermission(new Permission('agents:update', 'Update', true, true, true))
+        agentsCategory.addPermission(new Permission('agents:delete', 'Delete', true, true, true))
+        this.categories.push(agentsCategory)
+
+        const knowledgeCategory = new PermissionCategory('knowledge')
+        knowledgeCategory.addPermission(new Permission('knowledge:view', 'View', true, true, true))
+        knowledgeCategory.addPermission(new Permission('knowledge:create', 'Create', true, true, true))
+        knowledgeCategory.addPermission(new Permission('knowledge:update', 'Update', true, true, true))
+        knowledgeCategory.addPermission(new Permission('knowledge:delete', 'Delete', true, true, true))
+        this.categories.push(knowledgeCategory)
     }
 
     public toJSON(): { [key: string]: { key: string; value: string }[] } {

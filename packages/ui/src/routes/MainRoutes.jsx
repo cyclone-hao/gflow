@@ -67,6 +67,9 @@ const Logs = Loadable(lazy(() => import('@/views/serverlogs')))
 // token logs routing
 const TokenLogs = Loadable(lazy(() => import('@/views/tokenlogs')))
 
+// mcp servers routing
+const MCPServers = Loadable(lazy(() => import('@/views/mcpservers')))
+
 // executions routing
 const Executions = Loadable(lazy(() => import('@/views/agentexecutions')))
 
@@ -310,6 +313,14 @@ const MainRoutes = {
             element: (
                 <RequireAuth permission={'token-logs:view'}>
                     <TokenLogs />
+                </RequireAuth>
+            )
+        },
+        {
+            path: '/mcp-servers',
+            element: (
+                <RequireAuth permission={'mcpServers:view'}>
+                    <MCPServers />
                 </RequireAuth>
             )
         },
